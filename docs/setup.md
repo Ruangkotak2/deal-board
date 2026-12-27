@@ -25,8 +25,4 @@ Tip: with the board open, bookmark the page so you can find it again.
 2. Send that file to yourself.
 3. On the new computer, set up the board, press **Open a saved copy** and choose the file.
 
-## Get a newer version
-
-1. Press **Save a copy** first.
-2. Download the ZIP again and open the new **index.html**.
-3. If your jobs aren't there, press **Open a saved copy**.
+To get a newer version of the board, read [Updates](updates.md).
