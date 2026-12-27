@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>My Deal board | RUANG KOTAK</title>
+<link rel="icon" href="icon.png">
+<!-- An original by Alan Aziz, RuangKotak. https://ruangkotak.com  See LICENSE. -->
+<style>
+:root { --y: #fcde4a; --k: #141412; --wall: #ecebe7; --soft: #5d5a50; --line: #cbc6b6; --red: #b3261e;
+  --sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: ui-monospace, Menlo, Consolas, monospace; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--k); font: 500 17px/1.45 var(--sans); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--k); outline-offset: 3px; }
+[hidden] { display: none !important; }
+header, main, footer { max-width: 1280px; margin-inline: auto; padding-inline: max(20px, 4vw); }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-block: 18px 40px; }
+header img { width: clamp(230px, 34vw, 440px); height: auto; display: block; }
+nav { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 16px; }
+.link { min-height: 44px; padding: 0; background: none; border: 0; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; display: inline-flex; align-items: center; }
+.btn { min-height: 50px; padding: 10px 26px; background: var(--k); color: #fff; border: 3px solid var(--k); border-radius: 3px; font: 700 17px/1.3 var(--sans); cursor: pointer; transition: translate .15s, box-shadow .15s; }
+.btn:hover { translate: -2px -2px; box-shadow: 4px 4px 0 #fff, 4px 4px 0 3px var(--k); }
+.btn:active { translate: 0; box-shadow: none; }
+.turn { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; padding: clamp(20px, 3vw, 32px); background: var(--y); border: 3px solid var(--k); border-radius: 4px; box-shadow: 6px 6px 0 var(--k); }
+.turn h1 { font-size: clamp(28px, 3.4vw, 46px); line-height: 1.05; }
+.turn p { font-size: 18px; margin-top: 12px; }
+.turn > div:last-child { display: grid; justify-items: center; gap: 4px; }
+.said { min-height: 26px; margin: 16px 0 8px; font-weight: 700; }
+dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 20px; border: 3px solid var(--k); border-radius: 4px; }
+dl div { display: grid; align-content: space-between; gap: 4px; padding: 14px 18px; }
+dl div + div { border-left: 3px solid var(--k); }
+dt { font-weight: 600; line-height: 1.25; }
+dd { margin: 0; font: 700 30px/1.1 var(--mono); letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.col { display: grid; gap: 12px; align-content: start; min-height: 300px; padding: 12px; background: var(--wall); border: 3px solid var(--k); border-radius: 4px; }
+.col h2 { display: flex; align-items: baseline; justify-content: space-between; font-size: 20px; }
+.col h2 span { font: 700 16px/1.4 var(--mono); color: var(--soft); }
+.card { display: grid; gap: 8px; padding: 14px; background: #fff; border: 3px solid var(--k); border-radius: 4px; box-shadow: 4px 4px 0 var(--k); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.card h3 { font-size: 17px; line-height: 1.2; letter-spacing: -0.01em; }
+.what { color: var(--soft); white-space: pre-line; }
+.next { padding-top: 10px; border-top: 2px dashed var(--line); }
+.next b { display: table; margin-bottom: 4px; padding: 1px 8px; background: var(--y); border: 2px solid var(--k); border-radius: 2px; font: 700 13px/1.5 var(--mono); }
+.next b.done { background: var(--k); color: #fff; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-weight: 700; }
+.row .link { margin-left: auto; }
+.late { color: var(--red); }
+dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0 10px 10px 0; border: 0; background: none; color: inherit; overflow: auto; }
+dialog::backdrop { background: rgb(20 20 18 / .6); }
+form { display: grid; gap: 16px; padding: clamp(20px, 3vw, 36px); background: #fff; border: 3px solid var(--k); border-radius: 4px; box-shadow: 8px 8px 0 var(--k); }
+form h2 { font-size: 32px; line-height: 1.05; }
+label { display: grid; gap: 6px; font-weight: 700; }
+input:not([type=checkbox]), textarea, select { width: 100%; min-height: 50px; padding: 10px 14px; border: 2px solid var(--k); border-radius: 3px; background: #fff; color: var(--k); font: 500 17px/1.4 var(--sans); }
+::placeholder { color: #77736a; opacity: 1; }
+.half { display: grid; grid-template-columns: minmax(168px, 1fr) minmax(0, 1fr); gap: 14px; }
+.tick { display: flex; align-items: center; gap: 12px; }
+.tick input { width: 24px; height: 24px; accent-color: var(--k); }
+[role=alert] { color: var(--red); font-weight: 700; }
+[role=alert]:empty { display: none; }
+.foot { display: flex; justify-content: space-between; gap: 16px; }
+footer { padding-block: 40px 48px; font-size: 15px; display: grid; gap: 6px; }
+@media (max-width: 860px) {
+  .turn { grid-template-columns: minmax(0, 1fr); }
+  .turn > div:last-child { justify-items: stretch; margin-top: 8px; }
+  .turn .link { justify-content: center; }
+  .board { grid-template-columns: minmax(0, 1fr); }
+  .col { min-height: 0; }
+  dl div { padding: 10px 12px; } dt { font-size: 14px; } dd { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.svg" alt="RUANG KOTAK">
+  <nav aria-label="Your copy">
+    <button class="link" id="save">Save a copy</button>
+    <button class="link" id="load">Open a saved copy</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </nav>
+</header>
+<main>
+  <div class="turn">
+    <div><h1 id="turn"></h1><p id="who"></p></div>
+    <div><button class="btn" id="add">Add a job inquiry</button><a class="link" href="https://ruangkotak.com" target="_blank" rel="noopener">Get help from RuangKotak</a></div>
+  </div>
+  <p class="said" id="said" role="status"></p>
+  <dl>
+    <div><dt>Job inquiries</dt><dd id="n-ask"></dd></div>
+    <div><dt>In progress</dt><dd id="n-on"></dd></div>
+    <div><dt>Waiting for payment</dt><dd id="n-owed"></dd></div>
+  </dl>
+  <div class="board" id="board"></div>
+</main>
+<footer>
+  <p><b>An original by Alan Aziz, RuangKotak.</b> I made it with my own hard work, for you to use for free. Please don't sell it. If you share it, credit me: <a href="https://www.instagram.com/alanazizreview/" target="_blank" rel="noopener">@alanazizreview</a> on Instagram.</p>
+  <p>Your jobs stay in this browser, on this computer. Press Save a copy now and then: clearing your browser's data also clears this board.</p>
+</footer>
+
+<dialog id="box" aria-labelledby="form-title">
+  <form id="form" novalidate>
+    <h2 id="form-title"></h2>
+    <label>Who asked you?<input name="client" maxlength="80" placeholder="Brand or agency"></label>
+    <label>What do they want?<textarea name="what" rows="2" maxlength="300" placeholder="1 Reel about their new mic"></textarea></label>
+    <label>Where is it now?<select name="room"></select></label>
+    <label>Your next step (optional)<input name="next" maxlength="200" placeholder="Leave empty and we suggest one"></label>
+    <div class="half">
+      <label>By when<input name="date" type="date"></label>
+      <label>Fee in RM<input name="fee" inputmode="decimal" maxlength="12" placeholder="Optional"></label>
+    </div>
+    <label class="tick"><input type="checkbox" name="paid"><span>They've paid me</span></label>
+    <p role="alert" id="bad"></p>
+    <button class="btn" id="ok"></button>
+    <div class="foot"><button type="button" class="link" id="cancel">Cancel</button><button type="button" class="link" id="remove">Remove</button></div>
+  </form>
+</dialog>
+
+<script>
+"use strict";
+const ROOMS = [
+  ["Ask", "Ask: they just asked", "Ask for the brief, the dates and when they pay"],
+  ["Agree", "Agree: price and terms", "Send your price and get it agreed in writing"],
+  ["Make", "Make: film and edit", "Film it, edit it and send them the draft"],
+  ["Post", "Post: ready to go up", "Post it and send them the links"],
+  ["Results", "Results: posted, not paid yet", "Send the results and the invoice, then follow up the payment"],
+];
+const KEY = "ruangkotak-board", MAX = 500, LAST = ROOMS.length - 1;
+const $ = (id) => document.getElementById(id), form = $("form"), box = $("box");
+const el = (tag, cls, words) => { const n = document.createElement(tag); if (cls) n.className = cls; if (words !== undefined) n.textContent = words; return n; };
+const text = (v, max) => (typeof v === "string" || typeof v === "number" ? String(v).trim().slice(0, max) : "");
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const isDate = (s) => /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s;
+const money = (n) => "RM " + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+/** Checks one job, typed in the form or read from a saved copy. */
+function readJob(b) {
+  const client = text(b.client, 80), date = text(b.date, 10), typed = text(b.fee, 15).replace(/^RM/i, "").replace(/[,\s]/g, ""), room = Number(b.room);
+  if (!client) return { error: "Type who asked you." };
+  if (!Number.isInteger(room) || room < 0 || room > LAST) return { error: "Choose where it is now." };
+  if (date && !isDate(date)) return { error: "That date doesn't look right." };
+  if (typed && !/^\d{1,7}(\.\d{1,2})?$/.test(typed)) return { error: "Type the fee as a number, like 500." };
+  return { ok: { client, what: text(b.what, 300), room, next: text(b.next, 200), date, fee: typed ? Number(typed) : null, paid: b.paid === true } };
+}
+const readAll = (list) => (Array.isArray(list) ? list : []).flatMap((j) => { const r = j && typeof j === "object" ? readJob(j) : {}; return r.ok ? [{ id: text(j.id, 40) || newId(), ...r.ok }] : []; });
+
+let jobs = [], editing = null, sure = false;
+const fetchJobs = () => { try { return readAll(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch { return []; } };
+/** Saves first, and only then shows it, so the board never shows something it didn't keep. */
+function keep(next, words) {
+  try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { return "This browser won't let the board save. Try Chrome, and not a private window."; }
+  jobs = next; draw(); $("said").textContent = words; return "";
+}
+function when(date) {
+  const days = Math.round((Date.parse(date) - Date.parse(today())) / 864e5);
+  const day = new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC", ...(date.slice(0, 4) !== today().slice(0, 4) && { year: "numeric" }) });
+  return days < 0 ? `${day}, ${-days} ${days === -1 ? "day" : "days"} late` : days === 0 ? "today" : days === 1 ? "tomorrow" : day;
+}
+const nextOf = (j) => (j.paid ? "Paid. All done" : j.next || ROOMS[j.room][2]);
+
+function draw() {
+  const open = jobs.filter((j) => !j.paid).sort((a, b) => (a.date || "9").localeCompare(b.date || "9")), first = open[0];
+  const step = first && nextOf(first);
+  $("turn").textContent = first ? `Your turn: ${step[0].toLowerCase()}${step.slice(1)}` : jobs.length ? "Nothing needs you right now." : "Your board is ready.";
+  $("who").textContent = first ? first.client + (open.length > 1 ? `, and ${open.length - 1} more waiting for you` : "") : "Got a job inquiry? Add it, and see what to do next.";
+  $("n-ask").textContent = open.filter((j) => j.room === 0).length;
+  $("n-on").textContent = open.filter((j) => j.room > 0 && j.room < LAST).length;
+  $("n-owed").textContent = money(open.reduce((n, j) => n + (j.room === LAST ? j.fee || 0 : 0), 0));
+  $("board").replaceChildren(...ROOMS.map(([name], i) => {
+    const col = el("section", "col"), mine = jobs.filter((j) => (j.paid ? LAST : j.room) === i), h = el("h2", "", name);
+    col.setAttribute("aria-label", name); h.append(el("span", "", mine.length)); col.append(h);
+    for (const j of mine) {
+      const card = el("article", "card"), next = el("p", "next"), row = el("div", "row"), change = el("button", "link", "Change");
+      card.append(el("h3", "", j.client)); if (j.what) card.append(el("p", "what", j.what));
+      next.append(el("b", j.paid ? "done" : "", j.paid ? "Done" : "Your turn"), nextOf(j));
+      if (j.date && !j.paid) row.append(el("span", j.date < today() ? "late" : "", when(j.date)));
+      if (j.fee !== null) row.append(el("span", "", money(j.fee)));
+      change.setAttribute("aria-label", `Change ${j.client}`); change.onclick = () => show(j);
+      row.append(change); card.append(next, row); col.append(card);
+    }
+    return col;
+  }));
+}
+function show(j) {
+  editing = j ? j.id : null; sure = false; form.reset(); $("bad").textContent = $("said").textContent = "";
+  $("form-title").textContent = j ? "Change this job" : "Add a job inquiry"; $("ok").textContent = j ? "Save" : "Add it";
+  $("remove").hidden = !j; $("remove").textContent = "Remove";
+  if (j) { for (const k of ["client", "what", "room", "next", "date"]) form.elements[k].value = j[k]; form.elements.fee.value = j.fee ?? ""; form.elements.paid.checked = j.paid; }
+  box.showModal();
+}
+form.elements.room.append(...ROOMS.map(([, words], i) => new Option(words, i)));
+$("add").onclick = () => show(null);
+$("cancel").onclick = () => box.close();
+form.onsubmit = (e) => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form)), date = form.elements.date;
+  const r = date.validity.badInput ? { error: "That date doesn't look right." } : readJob({ ...d, paid: form.elements.paid.checked }), now = fetchJobs();
+  if (r.error) { $("bad").textContent = r.error; return; }
+  if (!editing && now.length >= MAX) { $("bad").textContent = `This board holds ${MAX} jobs. Remove an old one first.`; return; }
+  const next = now.some((j) => j.id === editing) ? now.map((j) => (j.id === editing ? { id: j.id, ...r.ok } : j)) : [...now, { id: editing || newId(), ...r.ok }];
+  const bad = keep(next, editing ? "Saved." : "Added to your board.");
+  if (bad) $("bad").textContent = bad; else box.close();
+};
+$("remove").onclick = () => {
+  if (!sure) { sure = true; $("remove").textContent = "Tap again to remove"; return; }
+  const bad = keep(fetchJobs().filter((j) => j.id !== editing), "Removed.");
+  if (bad) $("bad").textContent = bad; else box.close();
+};
+$("save").onclick = () => {
+  const a = el("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ board: KEY, jobs: fetchJobs() }, null, 2)], { type: "application/json" }));
+  a.download = `my-deal-board-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $("said").textContent = "Saved a copy to your Downloads.";
+};
+$("load").onclick = () => $("file").click();
+$("file").onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  let got = null; try { const d = JSON.parse(await f.text()); if (d.board === KEY && Array.isArray(d.jobs)) got = readAll(d.jobs); } catch {}
+  if (!got) { $("said").textContent = "That file isn't a saved Deal board."; return; }
+  const ids = new Set(got.map((j) => j.id)), next = [...fetchJobs().filter((j) => !ids.has(j.id)), ...got];
+  if (next.length > MAX) { $("said").textContent = `That's more than the ${MAX} jobs this board holds.`; return; }
+  const bad = keep(next, `Opened ${got.length} ${got.length === 1 ? "job" : "jobs"} from your saved copy.`); if (bad) $("said").textContent = bad;
+};
+addEventListener("storage", () => { jobs = fetchJobs(); draw(); });
+jobs = fetchJobs(); draw();
+</script>
+</body>
+</html>
