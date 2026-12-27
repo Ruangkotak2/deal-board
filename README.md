@@ -43,39 +43,22 @@ Don't publish my jobs or send them anywhere.
 - **Use your own steps.** Type your own next step, or leave it empty and the board suggests one.
 - **Keep a copy.** Save your jobs to a file and open them on another computer.
 
-## 🔥 Want to get REALLY good at using it?
+## 🔥 Want it managed the way I do it?
 
-Having a board is one thing. Knowing what to say to a client, what to charge and how to get paid is the hard part.
+**The board is free.** You add your own items and leads, and you look after them yourself.
 
-That's why I'm making a course: **From first message to getting paid.**
-
-- **6 short video lessons.** Set up your board, reply to an inquiry and spot a fake one, set your price, agree in writing, make it and post it, and get paid.
-- **Messages to copy.** The first reply, the terms, the draft and the payment reminder.
-- **One small task after every lesson.** You do it on your own board, with your own jobs.
-
-One payment, no subscription. If it doesn't help you, tell me within 7 days for a full refund. Read the [refund policy](docs/refund.md).
-
-**The course isn't out yet.** Follow [@alanazizreview](https://www.instagram.com/alanazizreview/) on Instagram to know when it is.
-
-The board is free either way.
-
-## Rather have us do it for you?
-
-We shoot and manage for creators:
+**How I personally manage it comes with my plan.** Pick one:
 
 - **Manage.** You film. We answer clients as your manager, get your fee in writing, send the invoice and chase the payment.
 - **Shoot & Manage.** We do all that, and we bring the ideas, write, film and edit too. For Instagram accounts with 30K followers or more.
 
-Not ready for that? Get a **free ID** at ruangkotak.com. You get an online dashboard and our **Knowledge book**: 11 short chapters, with messages you can copy.
-
-**[See the plans →](https://ruangkotak.com/#plans)**
+**[See my plans →](https://ruangkotak.com/#plans)**
 
 ## Documentation
 
 - [Setup and troubleshooting](docs/setup.md)
 - [How a job moves](docs/how-a-job-moves.md)
 - [Updates](docs/updates.md)
-- [Refund policy for the course](docs/refund.md)
 - [Privacy](docs/privacy.md)
 
 Your board runs on your own computer. The jobs you type are never sent to us, and they're not on this page.
