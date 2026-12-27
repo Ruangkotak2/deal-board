@@ -50,7 +50,7 @@ Don't publish my jobs or send them anywhere.
 **How I personally manage it comes with my plan.** Pick one:
 
 - **Manage.** You film. We answer clients as your manager, get your fee in writing, send the invoice and chase the payment.
-- **Shoot & Manage.** We do all that, and we bring the ideas, write, film and edit too. For Instagram accounts with 30K followers or more.
+- **Grow.** We do all that, and we bring the ideas, write, film, edit and post too. For Instagram accounts with 30K followers or more.
 
 **[See my plans →](https://ruangkotak.com/#plans)**
 
